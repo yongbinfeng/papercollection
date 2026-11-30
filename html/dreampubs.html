@@ -1,137 +1,58 @@
 ---
 layout: default
+title: DREAM / RD52 Publications
 ---
 
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
+<a class="back" href="../index.html">← Back to main collection</a>
 
-  header {
-    display: none !important;
-  }
+<h1>DREAM / RD52 Publications</h1>
 
-  footer {
-    display: none !important;
-  }
+<p class="lead">List of papers from the DREAM and RD52 dual-readout calorimetry projects.</p>
 
-  section {
-    width: 100% !important;
-    max-width: 1000px !important;
-    float: none !important;
-    margin: 0 auto !important;
-    padding-top: 40px !important;
-  }
+<p class="updated">Source: <a href="http://www.phys.ttu.edu/~dream/resources/publications/" target="_blank">phys.ttu.edu/~dream/resources/publications/</a> · Last updated: {{ site.time | date: "%B %-d, %Y" }}</p>
 
-  .wrapper {
-    width: 95% !important;
-    max-width: 1100px !important;
-  }
-
-  /* Styling to make Markdown bullet points look clean inside notes */
-  .paper-notes p {
-    margin-top: 4px;
-    margin-bottom: 8px;
-  }
-
-  .paper-notes ul {
-    margin-top: 4px;
-    margin-bottom: 8px;
-    padding-left: 20px;
-  }
-</style>
-
-<script>
-  MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    }
-  };
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-<div style="margin-bottom: 20px;">
-  <a href="../index.html" style="color: #0366d6; text-decoration: none; font-weight: bold; font-size: 0.95em;">← Back to
-    Main Collection</a>
+<div class="search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input type="text" id="searchInput" oninput="searchPapers()" placeholder="Search publications..." aria-label="Search publications">
 </div>
 
-<h1 style="color: #111; border-bottom: 1px solid #eaeaea; padding-bottom: 10px; margin-top: 0;">
-  DREAM / RD52 Publications
-</h1>
+<div id="noResultsMessage" class="empty">No publications found matching your search.</div>
 
-<p style="color: #555; margin-bottom: 20px; font-size: 1.05em;">
-  List of papers from the DREAM and RD52 dual-readout calorimetry projects.
-</p>
-
-<input type="text" id="searchInput" onkeyup="searchPapers()" placeholder="Search publications..."
-  style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px;">
-
-<div id="paperList">
-  <ul style="list-style-type: none; padding-left: 0;">
-
-    {% assign dream_papers = site.data.dream_publications | sort: "year" | reverse %}
-
-    {% for paper in dream_papers %}
-    <li class="paper-item"
-      style="margin-bottom: 15px; padding: 15px; border: 1px solid #eaeaea; border-radius: 6px; background-color: #fcfcfc;">
-      <strong style="font-size: 1.1em;">
-        <a href="{{ paper.url }}" target="_blank" class="paper-title" style="color: #0366d6; text-decoration: none;">{{
-          paper.title }}</a>
-      </strong> ({{ paper.year }})<br>
-
-      {% if paper.authors %}
-      <div style="font-size: 0.9em; color: #555; margin-top: 5px; margin-bottom: 5px;">
-        <em>{{ paper.authors }}</em><br>
-        Published in: <strong>{{ paper.journal }}</strong>
-      </div>
-      {% endif %}
-
-      {% if paper.notes != "" and paper.notes %}
-      <div class="paper-notes" style="margin-top: 8px; font-size: 0.95em; color: #555;">
-        <strong>Notes:</strong>
-        <div style="margin-left: 20px;">
-          {{ paper.notes | markdownify }}
-        </div>
-      </div>
-      {% endif %}
-
-      {% if paper.summary %}
-      <details style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ccc;">
-        <summary style="font-size: 0.9em; color: #0366d6; cursor: pointer; font-weight: bold;">
-          View Abstract
-        </summary>
-        <div
-          style="margin-top: 10px; padding: 12px; background-color: #fff; border-radius: 4px; border: 1px solid #e1e4e8;">
-          <p style="font-size: 0.95em; color: #333; margin: 0; line-height: 1.5;">
-            {{ paper.summary }}
-          </p>
-        </div>
-      </details>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</div>
-
-<p style="font-size: 0.85em; color: #777; margin-top: 40px; text-align: center;">
-  Source: <a href="http://www.phys.ttu.edu/~dream/resources/publications/" target="_blank"
-    style="color:#0366d6;">phys.ttu.edu/~dream/resources/publications/</a><br>
-  <em>Last updated: {{ site.time | date: "%B %-d, %Y" }}</em>
-</p>
+<ul class="paper-list" id="paperList">
+  {% assign dream_papers = site.data.dream_publications | sort: "year" | reverse %}
+  {% for paper in dream_papers %}
+  <li class="paper-item">
+    <a href="{{ paper.url }}" target="_blank" class="paper-title">{{ paper.title }}</a><span class="paper-year">({{ paper.year }})</span>
+    {% if paper.authors %}
+    <div class="paper-meta">
+      <em>{{ paper.authors }}</em><br>
+      Published in: {{ paper.journal }}
+    </div>
+    {% endif %}
+    {% if paper.notes != "" and paper.notes %}
+    <div class="paper-notes">
+      <div class="h">Notes</div>
+      {{ paper.notes | markdownify }}
+    </div>
+    {% endif %}
+    {% if paper.summary %}
+    <details class="abstract">
+      <summary>View abstract</summary>
+      <p>{{ paper.summary }}</p>
+    </details>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
 
 <script>
   function searchPapers() {
-    let input = document.getElementById('searchInput').value.toLowerCase();
-    let paperItems = document.getElementsByClassName('paper-item');
-
-    for (let i = 0; i < paperItems.length; i++) {
-      let text = paperItems[i].innerText.toLowerCase();
-      if (text.includes(input)) {
-        paperItems[i].style.display = "";
-      } else {
-        paperItems[i].style.display = "none";
-      }
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    let anyVisible = false;
+    for (const item of document.getElementsByClassName('paper-item')) {
+      item.hidden = !item.innerText.toLowerCase().includes(input);
+      anyVisible = anyVisible || !item.hidden;
     }
+    document.getElementById('noResultsMessage').style.display = anyVisible ? 'none' : 'block';
   }
 </script>

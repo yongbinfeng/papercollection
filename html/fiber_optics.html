@@ -9,6 +9,8 @@ layout: none
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fiber Optic Ray Propagation: Meridional vs. Skew</title>
 
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
@@ -26,11 +28,15 @@ layout: none
                         accent: {
                             teal: '#0f766e',
                             orange: '#ea580c',
+                            navy: '#233c78',
+                            tint: '#f0f4fa',
+                            outline: '#8db4dd',
                         }
                     },
-                    // UPDATED: Matched exactly to your main Jekyll Minimal theme
+                    // Shared scheme with yongbinfeng.github.io and courses_physics
                     fontFamily: {
-                        sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        sans: ['Optima', 'Candara', '"Source Sans 3"', '"Segoe UI"', 'sans-serif'],
+                        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
                     }
                 }
             }
@@ -43,8 +49,13 @@ layout: none
     <style>
         /* Custom Styles for Interactive Elements and Chart Containers */
         body {
-            background-color: #fafaf9;
+            background-color: #ffffff;
             color: #292524;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Source Serif 4", Georgia, serif;
+            letter-spacing: -0.01em;
         }
 
         .interactive-btn {
@@ -91,7 +102,7 @@ layout: none
 
         .data-card {
             background: white;
-            border: 1px solid #e7e5e4;
+            border: 1px solid #d8dfeb;
             border-radius: 0.75rem;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
             padding: 1.5rem;
@@ -101,20 +112,20 @@ layout: none
 
 <body class="font-sans antialiased text-stone-800 pb-16">
 
-    <header class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
+    <header class="bg-white/95 backdrop-blur border-b border-[#d8dfeb] sticky top-0 z-50">
         <div
             class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div>
-                <a href="../index.html" class="text-sm font-bold text-accent-teal hover:underline mb-1 block">← Back to
+                <a href="../index.html" class="text-sm font-semibold text-accent-navy hover:underline mb-1 block">← Back to
                     Main Collection</a>
-                <h1 class="text-2xl font-bold text-accent-teal tracking-tight flex items-center gap-2">
+                <h1 class="font-serif text-2xl font-semibold text-accent-navy tracking-tight flex items-center gap-2">
                     <span class="text-xl">∿</span> Fiber Optics: Ray Propagation
                 </h1>
             </div>
             <nav class="hidden md:flex gap-6 text-sm font-medium text-stone-600">
-                <a href="#fundamentals" class="hover:text-accent-teal transition-colors">Fundamentals</a>
-                <a href="#acceptance" class="hover:text-accent-teal transition-colors">Acceptance Angle</a>
-                <a href="#bending" class="hover:text-accent-teal transition-colors">Bending Effects</a>
+                <a href="#fundamentals" class="hover:text-accent-navy transition-colors">Fundamentals</a>
+                <a href="#acceptance" class="hover:text-accent-navy transition-colors">Acceptance Angle</a>
+                <a href="#bending" class="hover:text-accent-navy transition-colors">Bending Effects</a>
             </nav>
         </div>
     </header>
@@ -123,7 +134,7 @@ layout: none
 
         <!-- Introduction Section -->
         <section id="fundamentals" class="space-y-4">
-            <h2 class="text-3xl font-semibold text-stone-900 border-b-2 border-accent-teal pb-2 inline-block">1. Core
+            <h2 class="font-serif text-3xl font-semibold text-accent-navy border-b-4 border-accent-navy pb-2 inline-block">1. Core
                 Fundamentals</h2>
             <p class="text-lg text-stone-600 max-w-4xl leading-relaxed">
                 This interactive report explores how light propagates through a step-index optical fiber. While
@@ -136,7 +147,7 @@ layout: none
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                 <div class="bg-white p-5 rounded-lg border border-stone-200 shadow-sm border-l-4 border-l-accent-teal">
-                    <h3 class="text-xl font-bold text-stone-900 mb-2">Meridional Rays</h3>
+                    <h3 class="font-serif text-xl font-semibold text-accent-navy mb-2">Meridional Rays</h3>
                     <p class="text-stone-600">Rays that pass straight through the central optical axis of the fiber
                         after every reflection. They travel entirely within a single 2D plane down the length of the
                         fiber in a standard zigzag pattern. They are the simplest to analyze mathematically and define
@@ -144,7 +155,7 @@ layout: none
                 </div>
                 <div
                     class="bg-white p-5 rounded-lg border border-stone-200 shadow-sm border-l-4 border-l-accent-orange">
-                    <h3 class="text-xl font-bold text-stone-900 mb-2">Skew Rays</h3>
+                    <h3 class="font-serif text-xl font-semibold text-accent-navy mb-2">Skew Rays</h3>
                     <p class="text-stone-600">Rays that travel in a 3D helical (spiral) path and <strong>never</strong>
                         intersect the central optical axis. They continuously bounce along the outer edges of the
                         core-cladding boundary and can enter the fiber at steeper angles than meridional rays.</p>
@@ -153,8 +164,8 @@ layout: none
         </section>
 
         <!-- Interactive Ray Viewer Section -->
-        <section class="data-card bg-stone-50 border-none">
-            <h3 class="text-2xl font-semibold mb-4 text-stone-900">Interactive Ray Path Visualization</h3>
+        <section class="data-card bg-accent-tint border-none">
+            <h3 class="font-serif text-2xl font-semibold mb-4 text-accent-navy">Interactive Ray Path Visualization</h3>
             <p class="text-stone-600 mb-6">
                 Use the controls below to switch between Meridional and Skew rays. Observe how their paths differ
                 relative to the central core axis (the dotted line).
@@ -224,7 +235,7 @@ layout: none
 
         <!-- Acceptance Angle Section -->
         <section id="acceptance" class="space-y-6">
-            <h2 class="text-3xl font-semibold text-stone-900 border-b-2 border-accent-teal pb-2 inline-block">2.
+            <h2 class="font-serif text-3xl font-semibold text-accent-navy border-b-4 border-accent-navy pb-2 inline-block">2.
                 Acceptance Angles & Numerical Aperture</h2>
             <p class="text-lg text-stone-600 max-w-4xl leading-relaxed">
                 The acceptance angle defines the maximum angle at which light can enter the fiber core and still be
@@ -273,7 +284,7 @@ layout: none
 
         <!-- Bending and Wiggles Section -->
         <section id="bending" class="space-y-6">
-            <h2 class="text-3xl font-semibold text-stone-900 border-b-2 border-accent-teal pb-2 inline-block">3. The
+            <h2 class="font-serif text-3xl font-semibold text-accent-navy border-b-4 border-accent-navy pb-2 inline-block">3. The
                 Effects of "Wiggles" and Bends</h2>
             <p class="text-lg text-stone-600 max-w-4xl leading-relaxed">
                 An optical fiber relies on straight geometric boundaries for perfect total internal reflection. When the
@@ -335,7 +346,7 @@ layout: none
             <div class="mt-8 data-card shadow-md">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
                     <div>
-                        <h3 class="text-xl font-bold text-stone-900">Attenuation vs. Bend Radius</h3>
+                        <h3 class="font-serif text-xl font-semibold text-accent-navy">Attenuation vs. Bend Radius</h3>
                         <p class="text-stone-500 text-sm mt-1">Simulated radiation loss as physical bending increases
                             (Radius decreases).</p>
                     </div>
